@@ -1,0 +1,28 @@
+services:
+  - type: worker
+    name: flash-strike-v50
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    disk:
+      name: journal
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: METAAPI_TOKEN
+        sync: false
+      - key: METAAPI_ACCOUNT_ID
+        sync: false
+      - key: SYMBOL
+        value: Volatility 50 Index
+      - key: MAGIC
+        value: "50050"
+      - key: DRY_RUN
+        value: "true"
+      - key: RISK_PERCENT
+        value: "0.5"
+      - key: JOURNAL_DIR
+        value: /data
